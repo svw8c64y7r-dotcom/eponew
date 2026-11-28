@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Shield, Lock, LayoutDashboard, Terminal, Menu, X, ArrowRight, UserCheck, Cpu } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import SearchBox from './SearchBox';
 import { isAdminUser, isUserVerified } from '../lib/auth';
 
 export default function Navbar({ user, onLogout }) {
@@ -40,7 +42,9 @@ export default function Navbar({ user, onLogout }) {
           </Link>
 
           {/* Desktop Navigation Links (Pill Capsule in Automark style) */}
-          <nav className="hidden md:flex items-center space-x-1 bg-light/90 border border-border backdrop-blur-xl px-3 py-1.5 rounded-full shadow-lg shadow-black/20">
+          <SearchBox />
+            <ThemeToggle />
+            <nav className="hidden md:flex items-center space-x-1 bg-light/90 border border-border backdrop-blur-xl px-3 py-1.5 rounded-full shadow-lg shadow-black/20">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = currentPath === link.path;
