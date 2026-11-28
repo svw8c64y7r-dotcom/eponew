@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Terminal, CheckCircle2, ArrowRight, ShieldCheck, Cpu, Cloud, Code2 } from 'lucide-react';
+
+const ParticlePresetBackdrop = lazy(() => import('../components/originkit/ui/ParticlePresetBackdrop'));
 
 export default function ServicesPage({ onRequestModalOpen }) {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -74,17 +76,37 @@ export default function ServicesPage({ onRequestModalOpen }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
       
-      {/* Header Banner */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light border border-border text-text-light text-xs font-medium">
-          <span>Consultancy & Engineering Offerings</span>
+      {/* Header Banner with Global Attack Surface Backdrop */}
+      <div className="relative overflow-hidden rounded-3xl py-12 px-6 sm:px-10 border border-border/60 bg-body/40">
+        <div className="absolute inset-0 z-0 opacity-45 pointer-events-none">
+          <Suspense fallback={null}>
+            <ParticlePresetBackdrop
+              preset="earth"
+              particleCount={5200}
+              cameraPosition={[0, 0, 88]}
+              autoRotateSpeed={0.55}
+              bloomStrength={0.5}
+              className="w-full h-full"
+            />
+          </Suspense>
+          <div
+            className="absolute inset-0"
+            style={{
+              background: 'radial-gradient(circle at 50% 50%, rgba(3, 1, 14, 0.35) 0%, rgba(3, 1, 14, 0.85) 75%, rgba(3, 1, 14, 0.98) 100%)'
+            }}
+          />
         </div>
-        <h1 className="hasHighlight text-4xl sm:text-5xl lg:text-6xl font-bold font-secondary text-white">
-          Specialized <strong>Security Assessments</strong> & Web Engineering
-        </h1>
-        <p className="text-base text-text leading-relaxed">
-          Engage our team for scoped manual penetration tests, cloud security hardening, or custom full-stack web platforms built to withstand modern threats.
-        </p>
+        <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light/90 border border-border text-text-light text-xs font-medium backdrop-blur-xs">
+            <span>Consultancy & Engineering Offerings</span>
+          </div>
+          <h1 className="hasHighlight text-4xl sm:text-5xl lg:text-6xl font-bold font-secondary text-white">
+            Specialized <strong>Security Assessments</strong> & Web Engineering
+          </h1>
+          <p className="text-base text-text leading-relaxed">
+            Engage our team for scoped manual penetration tests, cloud security hardening, or custom full-stack web platforms built to withstand modern threats.
+          </p>
+        </div>
       </div>
 
       {/* Filter Tabs in Automark Pill Toggler Style */}

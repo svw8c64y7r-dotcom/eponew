@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { ShieldCheck, AlertTriangle, Lock, Server } from 'lucide-react';
+
+const ParticlePresetBackdrop = lazy(() => import('./originkit/ui/ParticlePresetBackdrop'));
 
 export default function AuditReportViewer({ report }) {
   if (!report) return null;
@@ -125,52 +127,82 @@ export default function AuditReportViewer({ report }) {
       {/* Security Headers & SSL Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
-        {/* Security Headers */}
-        <div className="p-6 rounded-2xl bg-cyber-card border border-cyber-border">
-          <h4 className="text-sm font-mono font-semibold uppercase tracking-wider text-cyber-cyan mb-4 flex items-center space-x-2">
-            <Lock className="w-4 h-4 text-cyber-cyan" />
-            <span>HTTP Security Headers</span>
-          </h4>
-          <div className="space-y-3 font-mono text-xs">
-            {Object.entries(headers || {}).map(([key, item]) => (
-              <div key={`hdr-${key}`} className="p-3 rounded-lg bg-cyber-bg/80 border border-cyber-border/60 flex justify-between items-start gap-2">
-                <div>
-                  <div className="font-semibold text-white">{key}</div>
-                  <div className="text-[11px] text-cyber-muted mt-0.5 truncate max-w-[240px]">{item?.detail || 'Verified'}</div>
+        {/* Security Headers with Code Audit Spotlight Backdrop */}
+        <div className="relative overflow-hidden p-6 rounded-2xl bg-cyber-card border border-cyber-border">
+          <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
+            <Suspense fallback={null}>
+              <ParticlePresetBackdrop
+                preset="lamp"
+                particleCount={3200}
+                cameraPosition={[0, 0, 95]}
+                autoRotateSpeed={0.35}
+                bloomStrength={0.4}
+                className="w-full h-full"
+              />
+            </Suspense>
+            <div className="absolute inset-0 bg-gradient-to-t from-cyber-card via-cyber-card/85 to-cyber-card/60" />
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-sm font-mono font-semibold uppercase tracking-wider text-cyber-cyan mb-4 flex items-center space-x-2">
+              <Lock className="w-4 h-4 text-cyber-cyan" />
+              <span>HTTP Security Headers</span>
+            </h4>
+            <div className="space-y-3 font-mono text-xs">
+              {Object.entries(headers || {}).map(([key, item]) => (
+                <div key={`hdr-${key}`} className="p-3 rounded-lg bg-cyber-bg/85 backdrop-blur-xs border border-cyber-border/60 flex justify-between items-start gap-2">
+                  <div>
+                    <div className="font-semibold text-white">{key}</div>
+                    <div className="text-[11px] text-cyber-muted mt-0.5 truncate max-w-[240px]">{item?.detail || 'Verified'}</div>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                    item?.status === 'PASS' ? 'bg-cyber-emerald/20 text-cyber-emerald' : 'bg-cyber-amber/20 text-cyber-amber'
+                  }`}>
+                    {item?.status || 'PASS'}
+                  </span>
                 </div>
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                  item?.status === 'PASS' ? 'bg-cyber-emerald/20 text-cyber-emerald' : 'bg-cyber-amber/20 text-cyber-amber'
-                }`}>
-                  {item?.status || 'PASS'}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* SSL / TLS Verification */}
-        <div className="p-6 rounded-2xl bg-cyber-card border border-cyber-border">
-          <h4 className="text-sm font-mono font-semibold uppercase tracking-wider text-cyber-cyan mb-4 flex items-center space-x-2">
-            <ShieldCheck className="w-4 h-4 text-cyber-cyan" />
-            <span>SSL/TLS Encryption Posture</span>
-          </h4>
-          
-          <div className="space-y-3 font-mono text-xs">
-            <div className="p-3 rounded-lg bg-cyber-bg/80 border border-cyber-border/60 flex justify-between">
-              <span className="text-cyber-muted">Certificate Validity:</span>
-              <span className="text-cyber-emerald font-bold">VALID & ACTIVE</span>
-            </div>
-            <div className="p-3 rounded-lg bg-cyber-bg/80 border border-cyber-border/60 flex justify-between">
-              <span className="text-cyber-muted">Protocol Version:</span>
-              <span className="text-cyber-cyan font-bold">{ssl_info?.protocol || 'TLSv1.3'}</span>
-            </div>
-            <div className="p-3 rounded-lg bg-cyber-bg/80 border border-cyber-border/60 flex justify-between">
-              <span className="text-cyber-muted">Issuer:</span>
-              <span className="text-white truncate max-w-[180px]">{ssl_info?.issuer || "Let's Encrypt"}</span>
-            </div>
-            <div className="p-3 rounded-lg bg-cyber-bg/80 border border-cyber-border/60 flex justify-between">
-              <span className="text-cyber-muted">Expiration Horizon:</span>
-              <span className="text-cyber-emerald font-bold">{ssl_info?.expires_in_days || 82} Days Remaining</span>
+        {/* SSL / TLS Verification with Cryptographic Fabric Backdrop */}
+        <div className="relative overflow-hidden p-6 rounded-2xl bg-cyber-card border border-cyber-border">
+          <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
+            <Suspense fallback={null}>
+              <ParticlePresetBackdrop
+                preset="fabric"
+                particleCount={3200}
+                cameraPosition={[0, 0, 95]}
+                autoRotateSpeed={0.4}
+                bloomStrength={0.4}
+                className="w-full h-full"
+              />
+            </Suspense>
+            <div className="absolute inset-0 bg-gradient-to-t from-cyber-card via-cyber-card/85 to-cyber-card/60" />
+          </div>
+          <div className="relative z-10">
+            <h4 className="text-sm font-mono font-semibold uppercase tracking-wider text-cyber-cyan mb-4 flex items-center space-x-2">
+              <ShieldCheck className="w-4 h-4 text-cyber-cyan" />
+              <span>SSL/TLS Encryption Posture</span>
+            </h4>
+            
+            <div className="space-y-3 font-mono text-xs">
+              <div className="p-3 rounded-lg bg-cyber-bg/85 backdrop-blur-xs border border-cyber-border/60 flex justify-between">
+                <span className="text-cyber-muted">Certificate Validity:</span>
+                <span className="text-cyber-emerald font-bold">VALID & ACTIVE</span>
+              </div>
+              <div className="p-3 rounded-lg bg-cyber-bg/85 backdrop-blur-xs border border-cyber-border/60 flex justify-between">
+                <span className="text-cyber-muted">Protocol Version:</span>
+                <span className="text-cyber-cyan font-bold">{ssl_info?.protocol || 'TLSv1.3'}</span>
+              </div>
+              <div className="p-3 rounded-lg bg-cyber-bg/85 backdrop-blur-xs border border-cyber-border/60 flex justify-between">
+                <span className="text-cyber-muted">Issuer:</span>
+                <span className="text-white truncate max-w-[180px]">{ssl_info?.issuer || "Let's Encrypt"}</span>
+              </div>
+              <div className="p-3 rounded-lg bg-cyber-bg/85 backdrop-blur-xs border border-cyber-border/60 flex justify-between">
+                <span className="text-cyber-muted">Expiration Horizon:</span>
+                <span className="text-cyber-emerald font-bold">{ssl_info?.expires_in_days || 82} Days Remaining</span>
+              </div>
             </div>
           </div>
         </div>

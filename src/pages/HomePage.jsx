@@ -5,6 +5,8 @@ import ServiceCard from '../components/ServiceCard';
 import { ShieldCheck, Cpu, ArrowRight, UserCheck, GitPullRequest, MessagesSquare, Activity } from 'lucide-react';
 
 const SecuritySimulationLab = lazy(() => import('../components/originkit/ui/SecuritySimulationLab'));
+const ParticleDrift = lazy(() => import('../components/originkit/ui/particle-drift'));
+const ParticlePresetBackdrop = lazy(() => import('../components/originkit/ui/ParticlePresetBackdrop'));
 
 export default function HomePage({ onRequestModalOpen }) {
   const navigate = useNavigate();
@@ -64,6 +66,7 @@ export default function HomePage({ onRequestModalOpen }) {
             category="Offensive Security"
             badge="Manual-First"
             icon={ShieldCheck}
+            bgPreset="bull"
             description="Deep manual penetration testing targeting web applications, cloud APIs, and microservice boundaries to uncover critical vulnerabilities before threat actors exploit them."
             features={[
               "Manual business logic inspection & multi-step access control testing",
@@ -79,6 +82,7 @@ export default function HomePage({ onRequestModalOpen }) {
             category="Web Systems Engineering"
             badge="Production Grade"
             icon={Cpu}
+            bgPreset="fabric"
             description="Bespoke web applications built with modern React, TypeScript, and Python FastAPI backends, engineered with defense-in-depth principles from day one."
             features={[
               "Modern responsive interface with smooth, high-fidelity micro-interactions",
@@ -96,7 +100,25 @@ export default function HomePage({ onRequestModalOpen }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="section-box p-8 sm:p-12 lg:p-16 relative overflow-hidden">
           
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+          {/* Interactive Particle Drift Network Background */}
+          <div className="absolute inset-0 z-0 opacity-45 pointer-events-none">
+            <Suspense fallback={null}>
+              <ParticleDrift
+                background="transparent"
+                baseColor="#4d36d0"
+                accentColor="#937aff"
+                density={110}
+                dotSize={4}
+                speed={35}
+                hover={140}
+                linkDistance={160}
+                linkThickness={1}
+                style={{ width: '100%', height: '100%' }}
+              />
+            </Suspense>
+          </div>
+
+          <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
             <div className="max-w-2xl space-y-3">
               <div className="text-xs text-primary font-semibold tracking-wide uppercase">The Epotech Standard</div>
               <h2 className="text-3xl sm:text-4xl font-bold font-secondary text-white">
@@ -112,9 +134,9 @@ export default function HomePage({ onRequestModalOpen }) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            <div className="p-7 rounded-2xl bg-body/80 border border-border hover:border-primary/40 transition-all space-y-3">
+            <div className="p-7 rounded-2xl bg-body/85 backdrop-blur-xs border border-border hover:border-primary/40 transition-all space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary mb-5">
                 <UserCheck className="w-6 h-6" />
               </div>
@@ -124,7 +146,7 @@ export default function HomePage({ onRequestModalOpen }) {
               </p>
             </div>
 
-            <div className="p-7 rounded-2xl bg-body/80 border border-border hover:border-primary/40 transition-all space-y-3">
+            <div className="p-7 rounded-2xl bg-body/85 backdrop-blur-xs border border-border hover:border-primary/40 transition-all space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-primary-light/10 border border-primary-light/25 flex items-center justify-center text-primary-light mb-5">
                 <GitPullRequest className="w-6 h-6" />
               </div>
@@ -134,7 +156,7 @@ export default function HomePage({ onRequestModalOpen }) {
               </p>
             </div>
 
-            <div className="p-7 rounded-2xl bg-body/80 border border-border hover:border-primary/40 transition-all space-y-3">
+            <div className="p-7 rounded-2xl bg-body/85 backdrop-blur-xs border border-border hover:border-primary/40 transition-all space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-5">
                 <MessagesSquare className="w-6 h-6" />
               </div>
@@ -151,12 +173,24 @@ export default function HomePage({ onRequestModalOpen }) {
       {/* Call To Action Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="glass-panel-glow p-10 md:p-16 rounded-[2.5rem] relative overflow-hidden text-center max-w-4xl mx-auto shadow-2xl">
-          <div 
-            className="absolute inset-0 pointer-events-none opacity-30 -z-10"
-            style={{
-              background: 'radial-gradient(circle at 50% 50%, rgba(147, 122, 255, 0.3) 0%, rgba(77, 54, 208, 0.1) 40%, transparent 75%)'
-            }}
-          />
+          <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
+            <Suspense fallback={null}>
+              <ParticlePresetBackdrop
+                preset="lamp"
+                particleCount={4600}
+                cameraPosition={[0, 0, 92]}
+                autoRotateSpeed={0.35}
+                bloomStrength={0.5}
+                className="w-full h-full"
+              />
+            </Suspense>
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'radial-gradient(circle at 50% 45%, rgba(3, 1, 14, 0.25) 0%, rgba(3, 1, 14, 0.85) 75%, rgba(3, 1, 14, 0.96) 100%)'
+              }}
+            />
+          </div>
           <div className="relative z-10 space-y-6">
             <h2 className="hasHighlight text-3xl sm:text-4xl lg:text-5xl font-bold font-secondary text-white">
               Secure your platform before <strong>adversaries test it for you</strong>.

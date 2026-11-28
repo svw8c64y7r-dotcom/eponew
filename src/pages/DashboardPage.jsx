@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { LayoutDashboard, Shield, Terminal, Plus, Server, Clock, RefreshCw, Activity, ArrowRight, Cpu } from 'lucide-react';
 import { runSecurityAudit, getServiceRequests } from '../lib/apiClient';
@@ -6,6 +6,9 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import AuditReportViewer from '../components/AuditReportViewer';
 import ComprehensiveScanner from '../components/ComprehensiveScanner';
 import { INITIAL_AUDIT_REPORTS } from '../lib/mockData';
+
+const ParticleDrift = lazy(() => import('../components/originkit/ui/particle-drift'));
+const ParticlePresetBackdrop = lazy(() => import('../components/originkit/ui/ParticlePresetBackdrop'));
 
 export default function DashboardPage({ user, onRequestModalOpen }) {
   const [activeTab, setActiveTab] = useState('overview'); // overview, requests, scanner
@@ -113,8 +116,24 @@ export default function DashboardPage({ user, onRequestModalOpen }) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
       {/* Top Welcome Header with cross-portal navigation */}
-      <div className="glass-panel p-6 rounded-2xl border border-cyber-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
+      <div className="glass-panel relative overflow-hidden p-6 rounded-2xl border border-cyber-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="absolute inset-0 z-0 opacity-35 pointer-events-none">
+          <Suspense fallback={null}>
+            <ParticleDrift
+              background="transparent"
+              baseColor="#4d36d0"
+              accentColor="#38bdf8"
+              density={85}
+              dotSize={3.5}
+              speed={30}
+              hover={120}
+              linkDistance={140}
+              linkThickness={1}
+              style={{ width: '100%', height: '100%' }}
+            />
+          </Suspense>
+        </div>
+        <div className="relative z-10">
           <div className="flex items-center space-x-2 text-xs font-mono text-cyber-cyan mb-1">
             <Shield className="w-4 h-4" />
             <span>EPOTECH SECURE CLIENT PORTAL</span>
@@ -127,7 +146,7 @@ export default function DashboardPage({ user, onRequestModalOpen }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-3">
           <Link
             to="/admin"
             className="px-3.5 py-2 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-cyan/50 text-cyber-cyan font-mono text-xs flex items-center space-x-1.5 transition"
@@ -207,9 +226,24 @@ export default function DashboardPage({ user, onRequestModalOpen }) {
             </div>
           </div>
 
-          {/* Target Security Posture Quick Launcher */}
-          <div className="glass-panel p-6 rounded-2xl border border-cyber-cyan/30 space-y-4">
-            <div className="flex justify-between items-center">
+          {/* Target Security Posture Quick Launcher with Live 3D Telemetry */}
+          <div className="glass-panel relative overflow-hidden p-6 rounded-2xl border border-cyber-cyan/30 space-y-4">
+            <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
+              <Suspense fallback={null}>
+                <ParticlePresetBackdrop
+                  preset={scanning ? 'nightshift' : 'earth'}
+                  particleCount={4000}
+                  cameraPosition={[0, 0, 95]}
+                  autoRotateSpeed={scanning ? 1.8 : 0.45}
+                  speedMultiplier={scanning ? 2.0 : 1.0}
+                  bloomStrength={scanning ? 0.65 : 0.4}
+                  className="w-full h-full"
+                />
+              </Suspense>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyber-bg/95 via-cyber-bg/85 to-cyber-bg/60" />
+            </div>
+
+            <div className="relative z-10 flex justify-between items-center">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center space-x-2">
                   <Terminal className="w-5 h-5 text-cyber-cyan" />
@@ -219,9 +253,17 @@ export default function DashboardPage({ user, onRequestModalOpen }) {
                   Input an authorized target domain or IP to run automated posture checks (ports, headers, SSL)
                 </p>
               </div>
+              <span className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono border ${
+                scanning
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-300 animate-pulse'
+                  : 'bg-cyber-cyan/10 border-cyber-cyan/30 text-cyber-cyan'
+              }`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${scanning ? 'bg-amber-400' : 'bg-cyber-cyan'}`} />
+                {scanning ? 'LIVE TRIAGE ACTIVE' : 'TELEMETRY STANDBY'}
+              </span>
             </div>
 
-            <form onSubmit={handleRunAudit} className="flex flex-col sm:flex-row gap-3">
+            <form onSubmit={handleRunAudit} className="relative z-10 flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
                 required
