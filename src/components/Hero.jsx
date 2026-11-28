@@ -1,17 +1,43 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Shield, ArrowRight, Lock, Terminal, CheckCircle2, ShieldAlert, Code2 } from 'lucide-react';
+
+// Lazy-load the WebGL canvas so it doesn't block the initial render
+const MorphingRings = lazy(() => import('./originkit/ui/morphing-rings'));
 
 export default function Hero({ onExploreServices, onRequestAudit }) {
   return (
     <div className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden">
-      {/* Automark Ambient Spore Radial Glow Background */}
+      {/* MorphingRings WebGL Background — Originkit */}
       <div
-        className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/3 w-[800px] xl:w-[1200px] h-[600px] -z-10 pointer-events-none blur-3xl opacity-50"
+        className="absolute inset-0 -z-10 pointer-events-none"
+        aria-hidden="true"
+        style={{ opacity: 0.55 }}
+      >
+        <Suspense fallback={null}>
+          <MorphingRings
+            background="transparent"
+            colors={{ items: ["#2b1a6b", "#4d36d0", "#937aff", "#c4b5fd"] }}
+            density={45}
+            dotSize={3}
+            speed={30}
+            direction="cw"
+            hoverSpeed={100}
+            scale={42}
+            amplitude={18}
+            ring={{ ringBands: 4, width: 55, softness: 60 }}
+            tilt={{ x: 78, y: 2 }}
+            style={{ width: "100%", height: "100%", minWidth: 0, minHeight: 0 }}
+          />
+        </Suspense>
+      </div>
+      {/* Subtle radial vignette overlay to blend rings into page bg */}
+      <div
+        className="absolute inset-0 -z-10 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, var(--color-primary) 0%, rgba(147, 122, 255, 0.2) 25%, rgba(77, 54, 208, 0.06) 50%, transparent 75%)'
+          background: 'radial-gradient(ellipse 90% 60% at 50% 50%, transparent 30%, var(--color-body) 100%)'
         }}
       />
-      <div className="absolute inset-0 cyber-grid opacity-20 pointer-events-none -z-20" />
+      <div className="absolute inset-0 cyber-grid opacity-10 pointer-events-none -z-20" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

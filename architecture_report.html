@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Epotech Cybersecurity & Web Engineering - System Architecture & Workflow Specification</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-right {
+      content: counter(page);
+    }
+  }
+  
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.55;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header-banner {
+    background: linear-gradient(135deg, #07031e 0%, #170d3d 50%, #2e1a6c 100%);
+    color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border-left: 6px solid #937aff;
+  }
+
+  .header-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+  }
+
+  .header-banner .subtitle {
+    font-size: 11pt;
+    color: #c4b5fd;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 8.5pt;
+  }
+
+  .meta-item strong {
+    display: block;
+    color: #937aff;
+    text-transform: uppercase;
+    font-size: 7.5pt;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  h2 {
+    color: #0f172a;
+    font-size: 13pt;
+    font-weight: 700;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #ede9fe;
+    display: flex;
+    align-items: center;
+  }
+
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #7c3aed;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  h3 {
+    color: #334155;
+    font-size: 10.5pt;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin: 0 0 10px 0;
+    color: #334155;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 8.5pt;
+  }
+
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+  }
+
+  td {
+    padding: 7px 10px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    background-color: #ede9fe;
+    color: #6d28d9;
+    border: 1px solid #ddd6fe;
+  }
+
+  .badge-edge {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+
+  .badge-sec {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .diagram-container {
+    background-color: #0d0922;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 14px 0 18px 0;
+    border: 1px solid #2e1a6c;
+  }
+
+  .diagram-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #a78bfa;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .diagram-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    font-size: 8pt;
+  }
+
+  .diagram-box {
+    background: #151034;
+    border: 1px solid #3b2875;
+    border-radius: 6px;
+    padding: 10px;
+  }
+
+  .diagram-box h4 {
+    margin: 0 0 6px 0;
+    color: #c4b5fd;
+    font-size: 8.5pt;
+    font-weight: 700;
+    border-bottom: 1px solid #2e1a6c;
+    padding-bottom: 4px;
+  }
+
+  .diagram-box ul {
+    margin: 0;
+    padding-left: 14px;
+    color: #cbd5e1;
+  }
+
+  .diagram-box li {
+    margin-bottom: 4px;
+  }
+
+  .arrow-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #937aff;
+    font-weight: bold;
+    font-size: 14pt;
+  }
+
+  .code-block {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    margin: 10px 0 14px 0;
+    border-left: 3px solid #7c3aed;
+    overflow-x: hidden;
+  }
+
+  .workflow-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .workflow-card h4 {
+    margin: 0 0 6px 0;
+    color: #4338ca;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .workflow-steps {
+    margin: 0;
+    padding-left: 18px;
+    color: #475569;
+    font-size: 8.5pt;
+  }
+
+  .workflow-steps li {
+    margin-bottom: 4px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .callout {
+    background-color: #f5f3ff;
+    border-left: 4px solid #7c3aed;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 8.5pt;
+    color: #4c1d95;
+  }
+
+  .callout strong {
+    color: #3b0764;
+  }
+</style>
+</head>
+<body>
+
+  <!-- COVER / HEADER BANNER -->
+  <div class="header-banner">
+    <h1>EPOTECH CYBERSECURITY &amp; WEB PLATFORM</h1>
+    <div class="subtitle">System Architecture, Component Topology &amp; End-to-End Operational Workflow</div>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Lead Engineer / Owner</strong>
+        Sri Ragav Surya
+      </div>
+      <div class="meta-item">
+        <strong>Production Domain</strong>
+        eponew.vercel.app / epoteck.com
+      </div>
+      <div class="meta-item">
+        <strong>Document Version</strong>
+        v1.0.0 (Production Release)
+      </div>
+      <div class="meta-item">
+        <strong>Deployment Engine</strong>
+        Vercel Edge &amp; Serverless
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <h2>1. Executive Summary</h2>
+  <p>
+    The <strong>Epotech Cybersecurity &amp; Web Platform</strong> is an enterprise-grade digital surface combining offensive cybersecurity solutions (penetration testing, OWASP Top 10 auditing, cloud posture verification) with high-performance custom web engineering. Designed as a high-availability, decoupled Single-Page Application (SPA), the architecture guarantees sub-millisecond edge delivery, multi-tier fallback resilience for data operations, strict zero-trust role separation between public visitors and SecOps administrators, and built-in offensive security diagnostic tools.
+  </p>
+
+  <!-- 2. TECHNOLOGY STACK -->
+  <h2>2. Technology Stack &amp; Framework Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Layer / Subsystem</th>
+        <th style="width: 25%;">Technologies</th>
+        <th>Architecture Role &amp; Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend Core</strong></td>
+        <td><span class="badge">React 18.3</span> <span class="badge">Vite 6.1</span></td>
+        <td>Client-side component rendering, fast module bundling, hot-module replacement, and dynamic tree-shaking.</td>
+      </tr>
+      <tr>
+        <td><strong>Styling &amp; Design System</strong></td>
+        <td><span class="badge">Tailwind CSS v4</span> <span class="badge">@tailwindcss/vite</span></td>
+        <td>Zero-runtime CSS engine with custom <code>@theme</code> tokens, Automark aesthetic (purple accents, dark glassmorphic panels, cyber grids).</td>
+      </tr>
+      <tr>
+        <td><strong>Routing &amp; Client Guards</strong></td>
+        <td><span class="badge">React Router DOM v7</span></td>
+        <td>Declarative browser routing, smooth scroll restoration, and strict <code>ProtectedRoute</code> guards.</td>
+      </tr>
+      <tr>
+        <td><strong>Visuals &amp; Motion</strong></td>
+        <td><span class="badge">Lucide React</span> <span class="badge">Framer Motion 12</span></td>
+        <td>Cybersecurity icon system (shields, locks, servers, diffs) and smooth UI animations.</td>
+      </tr>
+      <tr>
+        <td><strong>Serverless Backend API</strong></td>
+        <td><span class="badge badge-edge">Python 3.12</span> <span class="badge badge-edge">FastAPI 1.0</span></td>
+        <td>Vercel Serverless Function (<code>api/index.py</code>) exposing REST endpoints for request ingestion, port scanning, and SSL inspection.</td>
+      </tr>
+      <tr>
+        <td><strong>Database &amp; Identity</strong></td>
+        <td><span class="badge">Supabase (PostgreSQL)</span></td>
+        <td>Cloud-managed relational database with Row-Level Security (RLS) policies and JWT token-based identity management.</td>
+      </tr>
+      <tr>
+        <td><strong>Edge &amp; Infrastructure</strong></td>
+        <td><span class="badge badge-edge">Vercel Edge Platform</span></td>
+        <td>Global CDN distribution, edge rewrites, static caching, and pre-configured strict HTTP response headers.</td>
+      </tr>
+      <tr>
+        <td><strong>DevOps &amp; Automation</strong></td>
+        <td><span class="badge">GitHub Actions</span> <span class="badge">Vercel CLI</span></td>
+        <td>Continuous Integration and Continuous Deployment (CI/CD) on pushes to <code>main</code> branch.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 3. ARCHITECTURE DIAGRAM -->
+  <h2>3. High-Level System Architecture</h2>
+  <div class="diagram-container">
+    <div class="diagram-title">
+      <span>Epotech Decoupled Cloud Topology</span>
+      <span>TLS 1.3 / Strict CSP Edge</span>
+    </div>
+    <div class="diagram-grid">
+      <div class="diagram-box">
+        <h4>1. Presentation Layer</h4>
+        <ul>
+          <li>Vite 6 SPA Client</li>
+          <li>Tailwind v4 Theme Engine</li>
+          <li>Automark Cyber Glass Panels</li>
+          <li>Public &amp; Protected Views</li>
+          <li>Local Session Cache</li>
+        </ul>
+      </div>
+      <div class="diagram-box">
+        <h4>2. Edge Gateway</h4>
+        <ul>
+          <li>Vercel Global CDN</li>
+          <li>Rewrite: <code>/api/*</code> &rarr; Python</li>
+          <li>Rewrite: <code>/*</code> &rarr; index.html</li>
+          <li>HSTS / CSP / X-Frame Headers</li>
+          <li>Global Asset Compression</li>
+        </ul>
+      </div>
+      <div class="diagram-box">
+        <h4>3. Backend Services</h4>
+        <ul>
+          <li>FastAPI Serverless Microservice</li>
+          <li>Socket Port Scanner (21-8080)</li>
+          <li>HTTPX Security Header Probe</li>
+          <li>Pydantic Input Validation</li>
+          <li>In-Memory Dynamic Buffer</li>
+        </ul>
+      </div>
+      <div class="diagram-box">
+        <h4>4. Persistence &amp; Auth</h4>
+        <ul>
+          <li>Supabase Cloud PostgreSQL</li>
+          <li>Row-Level Security (RLS)</li>
+          <li>Table: <code>service_requests</code></li>
+          <li>Table: <code>audit_reports</code></li>
+          <li>JWT Bearer Token Auth</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- 4. REPOSITORY & CODEBASE STRUCTURE -->
+  <h2>4. Codebase &amp; Directory Taxonomy</h2>
+  <p>The repository follows a clean separation of concerns, separating serverless Python endpoints from client-side React logic:</p>
+  
+  <div class="code-block">
+epoteck new/
+├── .github/workflows/
+│   └── vercel-deploy.yml        # CI/CD pipeline: runs on push to main (Vercel deployment)
+├── api/
+│   ├── index.py                 # Vercel Serverless Function entrypoint (@vercel/python)
+│   ├── main.py                  # Production FastAPI backend (requests, scans, SSL, headers)
+│   └── requirements.txt         # Backend dependencies: fastapi, httpx, supabase, pydantic
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx           # Pill navbar with conditional admin link rendering
+│   │   ├── Footer.jsx           # Enterprise footer with credentials & security portal link
+│   │   ├── Hero.jsx             # Headline, CTA trigger, interactive BOLA code diff preview
+│   │   ├── ServiceCard.jsx      # Cyber service cards with capabilities & action triggers
+│   │   ├── RequestModal.jsx     # Assessment intake modal with instant status callback
+│   │   └── AdminRequestsTable.jsx # Operations management interface for SecOps staff
+│   ├── pages/
+│   │   ├── HomePage.jsx         # Landing page (Hero, 2 Core Pillars, 3 Pillars of Excellence)
+│   │   ├── ServicesPage.jsx     # Detailed catalog of Penetration Testing & Web Engineering
+│   │   ├── AuthPage.jsx         # Unified login form supporting client & demo access
+│   │   ├── DashboardPage.jsx    # Client portal: view real-time request statuses & reports
+│   │   └── AdminDashboard.jsx   # SecOps Center: manage triages, assignments & leads
+│   ├── lib/
+│   │   ├── apiClient.js         # Multi-tier data client (FastAPI -> Supabase -> Cache)
+│   │   ├── supabase.js          # URL-validated Supabase initialization with safety wrapper
+│   │   └── mockData.js          # Resilient demo fallback datasets
+│   ├── App.jsx                  # Main routing tree and ProtectedRoute role-based guards
+│   ├── main.jsx                 # React root DOM instantiation
+│   └── index.css                # Tailwind v4 `@theme` specifications & custom utilities
+├── index.html                   # HTML entrypoint: JetBrains Mono + Inter fonts, CSP-aligned
+├── vercel.json                  # Edge routing rewrites and strict defensive HTTP headers
+└── vite.config.js               # Vite build configuration with Tailwind v4 plugin
+  </div>
+
+  <!-- 5. END-TO-END OPERATIONAL WORKFLOWS -->
+  <h2>5. Core Operational Workflows</h2>
+
+  <div class="workflow-card">
+    <h4>Workflow 1: Public Visitor Navigation &amp; Zero-Trust Route Guarding</h4>
+    <ol class="workflow-steps">
+      <li><strong>Initial Request:</strong> Visitor hits <code>https://eponew.vercel.app</code>. Vercel CDN returns the pre-rendered HTML shell and CSS bundle.</li>
+      <li><strong>Public Exploration:</strong> Visitors browse the <strong>Home</strong> and <strong>Services</strong> pages. The navigation bar inspects the active session state. If unauthenticated, the <em>"SecOps Center"</em> admin control is completely omitted from the DOM to eliminate attack surface enumeration.</li>
+      <li><strong>Client Authentication:</strong> Clicking <em>"Client Access"</em> navigates to <code>/auth</code>. The user enters their credentials. Upon success, a verified user object is saved to <code>localStorage('epotech_user')</code> and state is lifted to <code>App.jsx</code>.</li>
+      <li><strong>Protected Gatekeeper:</strong>
+        When requesting <code>/dashboard</code> or <code>/admin</code>, the <code>ProtectedRoute</code> component verifies:
+        <br>&bull; <em>Unauthenticated:</em> Redirects immediately to <code>/auth</code>.
+        <br>&bull; <em>Non-Admin trying /admin:</em> Evaluates email against <code>ADMIN_EMAILS = ['admin@epoteck.com', 'sriragavsurya@gmail.com']</code>. If not matched, automatically bounces to <code>/dashboard</code>.
+      </li>
+    </ol>
+  </div>
+
+  <div class="workflow-card">
+    <h4>Workflow 2: Service Request Submission &amp; Multi-Tier Persistence</h4>
+    <ol class="workflow-steps">
+      <li><strong>Trigger:</strong> Visitor clicks <em>"Request a Security Assessment"</em>, launching the animated modal dialog <code>RequestModal.jsx</code>.</li>
+      <li><strong>Normalization:</strong> <code>standardizeServiceRequest()</code> ensures all 8 canonical database fields are assigned (ID, title, service_type, target, priority, status, assigned_lead, notes).</li>
+      <li><strong>Multi-Tier Execution:</strong>
+        <br>&bull; <strong>Primary:</strong> Sends asynchronous POST to <code>/api/requests</code> (FastAPI Serverless).
+        <br>&bull; <strong>Secondary:</strong> If FastAPI is unreachable, queries the Supabase client directly using PostgreSQL table <code>service_requests</code>.
+        <br>&bull; <strong>Tertiary:</strong> If network/DB is unavailable, gracefully buffers to in-memory state and local storage so user flow is never interrupted.
+      </li>
+      <li><strong>Reactive Sync:</strong> Dispatches a custom window event <code>epotech:request_created</code>, causing active dashboard tabs to refresh their data view without a page reload.</li>
+    </ol>
+  </div>
+
+  <div class="workflow-card">
+    <h4>Workflow 3: Automated Security Diagnostics &amp; Telemetry Scanning</h4>
+    <ol class="workflow-steps">
+      <li>The platform provides active reconnaissance utilities via FastAPI in <code>api/main.py</code>:</li>
+      <li><strong>Port Assessment (<code>/api/scan/ports</code>):</strong> Takes a target domain, resolves IP addresses, and performs non-blocking asynchronous TCP socket connections against standard ports (21 FTP, 22 SSH, 80 HTTP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 8080 Proxy).</li>
+      <li><strong>HTTP Security Headers Audit (<code>/api/scan/headers</code>):</strong> Connects via <code>httpx.AsyncClient</code> to check target compliance for HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, and Permissions-Policy.</li>
+    </ol>
+  </div>
+
+  <!-- 6. SECURITY HARDENING -->
+  <h2>6. Security Hardening &amp; Compliance Engineering</h2>
+  <div class="callout">
+    <strong>Production Edge Security Architecture:</strong>
+    All responses originating from Vercel Edge enforce Defense-in-Depth protocols defined in <code>vercel.json</code>.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Security Vector</th>
+        <th>Defense Mechanism</th>
+        <th>Configuration / Implementation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Anti-Clickjacking</strong></td>
+        <td>X-Frame-Options DENY</td>
+        <td>Prevents embedding in iframes across unauthorized domains.</td>
+      </tr>
+      <tr>
+        <td><strong>Transport Security</strong></td>
+        <td>Strict-Transport-Security (HSTS)</td>
+        <td><code>max-age=31536000; includeSubDomains; preload</code> forces HTTPS.</td>
+      </tr>
+      <tr>
+        <td><strong>Content Security</strong></td>
+        <td>Strict Content-Security-Policy</td>
+        <td>Restricts script and connect origins to <code>'self'</code>, Supabase, and Google Fonts.</td>
+      </tr>
+      <tr>
+        <td><strong>Database Protection</strong></td>
+        <td>PostgreSQL Row-Level Security (RLS)</td>
+        <td>Policies restrict client data visibility strictly to their own tenant record.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Exposure Defense</strong></td>
+        <td>URL-Validated Supabase Init</td>
+        <td>Prevents unhandled runtime crashes if environment keys are incomplete.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- FOOTER -->
+  <div style="margin-top: 24px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 8pt; color: #64748b;">
+    <span>Epotech Cybersecurity Platform &copy; 2026. All Rights Reserved.</span>
+    <span>CONFIDENTIAL &amp; PROPRIETARY &mdash; EPOTECH RESEARCH</span>
+  </div>
+
+</body>
+</html>

@@ -14,8 +14,30 @@ export function standardizeServiceRequest(data = {}) {
     priority: (data.priority && String(data.priority).trim().toLowerCase()) || 'high',
     status: (data.status && String(data.status).trim().toLowerCase()) || 'in_progress',
     assigned_lead: (data.assigned_lead && String(data.assigned_lead).trim()) || 'Epotech SecOps Team',
-    notes: data.notes !== undefined && data.notes !== null ? String(data.notes).trim() : ''
+    notes: data.notes !== undefined && data.notes !== null ? String(data.notes).trim() : '',
+    user_id: data.user_id || null,
+    user_email: data.user_email || null
   };
+}
+
+/**
+ * Generates standardized authentication headers with Bearer JWT token from active session.
+ */
+export function getAuthHeaders() {
+  const headers = { 'Content-Type': 'application/json' };
+  try {
+    const userStr = localStorage.getItem('epotech_user');
+    if (userStr) {
+      const user = JSON.parse(userStr);
+      const token = user.token || user.access_token || user?.session?.access_token;
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+    }
+  } catch (e) {
+    console.warn('[Epotech API] Unable to extract auth headers from session:', e);
+  }
+  return headers;
 }
 
 // Helper for API calls to FastAPI backend
@@ -29,11 +51,13 @@ export async function fetchHealth() {
   }
 }
 
-// Fetch all service requests
+// Fetch all service requests with JWT authorization
 export async function getServiceRequests() {
-  // 1. Try FastAPI backend API
+  // 1. Try FastAPI backend API with Bearer token
   try {
-    const res = await fetch('/api/requests');
+    const res = await fetch('/api/requests', {
+      headers: getAuthHeaders()
+    });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.requests) && data.requests.length > 0) {
@@ -80,15 +104,15 @@ export async function getServiceRequests() {
   return INITIAL_SERVICE_REQUESTS;
 }
 
-// Create a new standardized service request
+// Create a new standardized service request with Bearer authorization
 export async function createServiceRequest(requestData) {
   const unifiedRequest = standardizeServiceRequest(requestData);
 
-  // 1. Try backend API
+  // 1. Try backend API with Bearer Token
   try {
     const res = await fetch('/api/requests', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders(),
       body: JSON.stringify(unifiedRequest)
     });
     if (res.ok) {
@@ -130,6 +154,58 @@ export async function createServiceRequest(requestData) {
   return fallbackRecord;
 }
 
+// Update an existing service request
+export async function updateServiceRequest(requestId, updates) {
+  try {
+    const res = await fetch(`/api/requests/${requestId}`, {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(updates)
+    });
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (e) {
+    console.warn('[Epotech API] Backend PATCH failed:', e);
+  }
+
+  if (isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('service_requests')
+        .update(updates)
+        .eq('id', requestId)
+        .select();
+      if (!error && data && data.length > 0) return data[0];
+    } catch (e) {}
+  }
+
+  return { id: requestId, ...updates };
+}
+
+// Delete a service request
+export async function deleteServiceRequest(requestId) {
+  try {
+    const res = await fetch(`/api/requests/${requestId}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders()
+    });
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (e) {
+    console.warn('[Epotech API] Backend DELETE failed:', e);
+  }
+
+  if (isSupabaseConfigured) {
+    try {
+      await supabase.from('service_requests').delete().eq('id', requestId);
+    } catch (e) {}
+  }
+
+  return { status: 'success', deleted_id: requestId };
+}
+
 // Trigger target security posture check & audit report parser safely
 export async function runSecurityAudit(target, authConfirmed = true) {
   const safeTarget = typeof target === 'string' && target.trim() ? target.trim() : 'api.epotech.io';
@@ -138,7 +214,7 @@ export async function runSecurityAudit(target, authConfirmed = true) {
   try {
     const res = await fetch('/api/audit/scan', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders(),
       body: JSON.stringify({ target: cleanTarget, authorization_confirmed: Boolean(authConfirmed) })
     });
     if (res.ok) {
@@ -243,7 +319,9 @@ export async function runSecurityAudit(target, authConfirmed = true) {
  */
 export async function runComprehensiveScan(target) {
   try {
-    const response = await fetch(`/api/scan/comprehensive?target=${encodeURIComponent(target)}`);
+    const response = await fetch(`/api/scan/comprehensive?target=${encodeURIComponent(target)}`, {
+      headers: getAuthHeaders()
+    });
     if (!response.ok) {
       throw new Error(`Server returned HTTP ${response.status}`);
     }

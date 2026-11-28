@@ -1,20 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Shield, Lock, LayoutDashboard, Terminal, Menu, X, ArrowRight, UserCheck, Cpu } from 'lucide-react';
-
-const ADMIN_EMAILS = [
-  'admin@epoteck.com',
-  'sriragavsurya@gmail.com'
-];
+import { isAdminUser, isUserVerified } from '../lib/auth';
 
 export default function Navbar({ user, onLogout }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
 
-  const isAdmin = Boolean(
-    user && user.email && ADMIN_EMAILS.includes(user.email.toLowerCase())
-  );
+  const isVerified = Boolean(user && isUserVerified(user));
+  const isAdmin = Boolean(isVerified && isAdminUser(user));
 
   const navLinks = [
     { path: '/', label: 'Home', icon: Shield },
