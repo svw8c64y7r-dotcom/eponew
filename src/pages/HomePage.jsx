@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ServiceCard from '../components/ServiceCard';
-import { ShieldCheck, Cpu, ArrowRight, UserCheck, GitPullRequest, MessagesSquare } from 'lucide-react';
+import { ShieldCheck, Cpu, ArrowRight, UserCheck, GitPullRequest, MessagesSquare, Activity } from 'lucide-react';
+
+const SecuritySimulationLab = lazy(() => import('../components/originkit/ui/SecuritySimulationLab'));
 
 export default function HomePage({ onRequestModalOpen }) {
   const navigate = useNavigate();
@@ -15,6 +17,30 @@ export default function HomePage({ onRequestModalOpen }) {
         onExploreServices={() => navigate('/services')}
         onRequestAudit={onRequestModalOpen}
       />
+
+      {/* Interactive 3D Telemetry & Security Simulation Lab */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light border border-border text-text-light text-xs font-medium">
+            <Activity className="w-3.5 h-3.5 text-primary" />
+            <span>Interactive Security Telemetry</span>
+          </div>
+          <h2 className="hasHighlight text-3xl sm:text-4xl lg:text-5xl font-bold font-secondary text-white">
+            Adversarial Simulation & <strong>Global Attack Surface</strong>
+          </h2>
+          <p className="text-base text-text leading-relaxed">
+            Experience our real-time particle visualization engines. Switch between mathematical telemetry models to explore global threat surfaces, cryptographic mesh dynamics, and vulnerability research simulations.
+          </p>
+        </div>
+
+        <Suspense fallback={
+          <div className="w-full h-96 rounded-3xl bg-body/60 border border-border flex items-center justify-center text-text-dark">
+            <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        }>
+          <SecuritySimulationLab />
+        </Suspense>
+      </section>
 
       {/* Core Capabilities Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
